@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimeBack AI — The 10-Minute Note System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="hairline"></div>
+  <div class="wrap">
+    <header class="mast">
+      <div class="mark">
+        <div class="seal">TB</div>
+        <div>
+          <h1>TimeBack AI</h1>
+          <p>The 10-Minute Note System</p>
+        </div>
+      </div>
+      <p class="disclaimer">Always review AI-generated notes for accuracy before adding them to a client record. Nothing you type is stored on the server.</p>
+    </header>
+
+    <div class="steps">
+      <div class="step active" data-step="1"><div class="dot">01</div><span>Capture</span></div>
+      <div class="rule" id="rule1"><i></i></div>
+      <div class="step" data-step="2"><div class="dot">02</div><span>Generate</span></div>
+      <div class="rule" id="rule2"><i></i></div>
+      <div class="step" data-step="3"><div class="dot">03</div><span>Review</span></div>
+    </div>
+
+    <section class="panel" id="view-capture">
+      <div class="eyebrow">Step 01</div>
+      <h2 class="display">Capture what happened</h2>
+      <p class="lede">Choose a template, then type or speak a rough account of the session. <em>No structure required</em> — the note will be shaped for you.</p>
+
+      <label class="field-label">Template</label>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search 50 templates — SOAP, CBT, safeguarding…" autocomplete="off" />
+      </div>
+      <div class="picker">
+        <div class="cats" id="cats"></div>
+        <div class="tpl-list" id="tpls"></div>
+      </div>
+
+      <label class="field-label" for="capture">Rough notes</label>
+      <textarea id="capture" class="capture" placeholder="e.g. Client arrived late, talked about arguments at home this week, sleep still poor, we practised the 5-4-3-2-1 grounding, said they would try it before bed, next session Tuesday."></textarea>
+      <div class="row-actions">
+        <div class="left-actions">
+          <button class="btn btn-ghost" id="micBtn" type="button">Speak</button>
+          <span class="hint">Uses the browser microphone. Audio is not uploaded.</span>
+        </div>
+        <button class="btn btn-gold" id="generateBtn" type="button">Generate Note</button>
+      </div>
+      <p class="status" id="capStatus"></p>
+    </section>
+
+    <section class="panel hidden" id="view-generate">
+      <div class="eyebrow">Step 02</div>
+      <h2 class="display">Generating the note</h2>
+      <p class="lede">The draft is being arranged under the headings of the template you chose. Information that was not in your notes will not be invented.</p>
+      <p class="status" id="genStatus">Structuring the note…</p>
+    </section>
+
+    <section class="panel hidden" id="view-review">
+      <div class="eyebrow">Step 03</div>
+      <h2 class="display">Review before you copy</h2>
+      <p class="lede">Read each section. Check for accuracy, then scan for privacy identifiers if the draft still contains names or contact details.</p>
+
+      <article class="letter">
+        <div class="letter-head">
+          <b id="letterTitle">Session note</b>
+          <span id="letterMeta">TimeBack AI</span>
+        </div>
+        <div class="watermark"></div>
+        <div class="letter-body" id="letterBody"></div>
+      </article>
+      <div class="flags hidden" id="flagBox"></div>
+      <div class="row-actions">
+        <div class="left-actions">
+          <button class="btn btn-ghost" id="privacyBtn" type="button">Review for Privacy</button>
+          <button class="btn btn-ghost" id="redactBtn" type="button" disabled>Make the Changes for Me</button>
+        </div>
+        <div class="left-actions">
+          <button class="btn btn-ink" id="copyBtn" type="button">Copy Note</button>
+          <button class="btn btn-gold" id="newBtn" type="button">New Note</button>
+        </div>
+      </div>
+      <p class="status" id="revStatus"></p>
+      <p class="hint" style="margin-top:10px"><button class="btn btn-ghost" id="newBtn2" type="button">Start again</button></p>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/templates.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

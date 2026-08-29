@@ -1,0 +1,13 @@
+{
+  "name": "timeback-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TimeBack AI — The 10-Minute Note System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
